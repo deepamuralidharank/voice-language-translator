@@ -3,7 +3,10 @@ import os
 from groq import Groq
 from gtts import gTTS
 
-client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+client = Groq(
+    api_key=os.environ.get("GROQ_API_KEY"),
+    timeout=10.0,
+)
 
 def watsonx_process_message(user_message):
     prompt = f"""
@@ -15,7 +18,7 @@ def watsonx_process_message(user_message):
     """
     chat_completion = client.chat.completions.create(
         messages=[{"role": "user", "content": prompt}],
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         temperature=0,
     )
     response_text = chat_completion.choices[0].message.content
@@ -23,7 +26,6 @@ def watsonx_process_message(user_message):
     return response_text.strip()
 
 def speech_to_text(audio_binary):
-    # Browser MediaRecorder sends WebM audio; naming it .webm lets Groq decode it natively
     audio_file = ("audio.webm", io.BytesIO(audio_binary))
     transcription = client.audio.transcriptions.create(
         file=audio_file,
