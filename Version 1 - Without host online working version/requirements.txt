@@ -1,0 +1,7 @@
+Flask
+Flask_Cors
+requests
+ollama
+SpeechRecognition
+gTTS
+

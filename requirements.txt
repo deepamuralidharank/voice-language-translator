@@ -1,7 +1,5 @@
 Flask
 Flask_Cors
-requests
-ollama
-SpeechRecognition
+gunicorn
+groq
 gTTS
-
